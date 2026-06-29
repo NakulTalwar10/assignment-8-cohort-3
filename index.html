@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro – Personal Finance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Auth screen -->
+    <section id="auth" class="auth">
+      <form id="auth-form" class="auth__card">
+        <h1 class="brand"><i class="fa-solid fa-layer-group"></i> FinTrack Pro</h1>
+        <p id="auth-sub" class="auth__sub">Log in to manage your money.</p>
+        <p id="auth-error" class="alert hidden"></p>
+        <label id="name-field" class="hidden">Name
+          <input type="text" id="auth-name" />
+        </label>
+        <label>Email
+          <input type="email" id="auth-email" required />
+        </label>
+        <label>Password
+          <input type="password" id="auth-pass" required minlength="4" />
+        </label>
+        <button class="btn btn--primary" type="submit" id="auth-submit">Log in</button>
+        <p class="auth__alt"><span id="auth-switch-text">No account?</span>
+          <a href="#" id="auth-switch">Sign up</a></p>
+      </form>
+    </section>
+
+    <!-- App -->
+    <div id="app" class="hidden">
+      <aside class="sidebar">
+        <div class="logo"><i class="fa-solid fa-layer-group"></i> <div><b>FinTrack Pro</b><small>Enterprise Finance</small></div></div>
+        <nav>
+          <a class="nav-item active">▦ Dashboard</a>
+          <a class="nav-item" id="settings-link">⚙ Settings</a>
+        </nav>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <span class="who" id="nav-user">nakul</span>
+          <button class="btn btn--ghost" id="logout-btn">↪ Logout</button>
+        </header>
+
+        <div class="content">
+          <h1>Financial Overview</h1>
+          <p class="sub">Real-time tracking application</p>
+
+          <section class="stats">
+            <div class="card stat"><span class="ic blue">🏦</span><p>Current Balance</p><h2 id="s-balance">$0.00</h2></div>
+            <div class="card stat"><span class="ic green">📈</span><p>Total Income</p><h2 class="green-t" id="s-income">$0.00</h2></div>
+            <div class="card stat"><span class="ic red">📉</span><p>Total Expense</p><h2 class="red-t" id="s-expense">$0.00</h2></div>
+            <div class="card stat"><span class="ic blue"><i class="fa-solid fa-piggy-bank"></i></span><p>Total Transactions</p><h2 id="s-count">0</h2></div>
+          </section>
+
+          <section class="grid">
+            <div class="card">
+              <h3>Cash Flow Analysis</h3>
+              <div class="legend"><span class="green-box"></span>Income <span class="red-box"></span>Expenses</div>
+              <canvas id="chart" height="280"></canvas>
+              <p class="axis">Income vs Expenses</p>
+            </div>
+            <div class="card prefs">
+              <h3>Preferences</h3>
+              <div class="row between"><span>Dark Mode</span>
+                <button class="toggle" id="theme-btn" aria-label="dark mode"><span></span></button></div>
+              <button class="btn btn--soft-danger" id="reset-btn">🗑 Reset All Data</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>All Transactions</h3>
+            <div class="row tools">
+              <input type="text" id="search" placeholder="🔍 Search transactions..." />
+              <select id="type-filter"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>CATEGORY</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead>
+              <tbody id="tx-body"></tbody>
+            </table>
+            <p id="empty" class="empty">No transactions yet.</p>
+          </section>
+        </div>
+
+        <button class="add-fab" id="open-add">+ Add Transaction</button>
+      </div>
+
+      <!-- Add modal -->
+      <div id="add-modal" class="modal hidden">
+        <form class="card modal__box" id="tx-form">
+          <h3>Add Transaction</h3>
+          <label>Description <input type="text" id="t-title" required /></label>
+          <label>Amount <input type="number" id="t-amount" min="0" step="0.01" required /></label>
+          <label>Type <select id="t-type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          <label>Category <select id="t-cat"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Salary</option><option>Other</option></select></label>
+          <label>Date <input type="date" id="t-date" /></label>
+          <div class="row"><button class="btn btn--primary" type="submit">Save</button>
+            <button class="btn btn--ghost" type="button" id="add-close">Cancel</button></div>
+        </form>
+      </div>
+
+      <!-- Settings modal -->
+      <div id="settings" class="modal hidden">
+        <div class="card modal__box">
+          <h3>Settings</h3>
+          <label>Name <input type="text" id="set-name" /></label>
+          <label>Currency <select id="set-currency">
+            <option value="USD">USD ($)</option><option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option><option value="INR">INR (₹)</option><option value="JPY">JPY (¥)</option>
+          </select></label>
+          <div class="row"><button class="btn btn--primary" id="set-save">Save</button>
+            <button class="btn btn--ghost" id="set-close">Close</button></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
